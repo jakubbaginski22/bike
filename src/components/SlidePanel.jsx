@@ -15,7 +15,7 @@ export default function SlidePanel ({ isOpen, onClose, children }) {
                 <div className="p-6 bg-white border-b border-gray-200 flex items-center">
                     <button
                         onClick={onClose}
-                        className="p-2 hover:bg-gray-100 rounded-full transition-colors cursor-pointer"
+                        className="p-2 border border-transparent hover:border-gray-200 hover:bg-gray-200 rounded-full transition-colors cursor-pointer"
                     >
                         <svg className="w-6 h-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />

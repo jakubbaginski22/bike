@@ -1,5 +1,14 @@
+export const getInitials = (name) => {
+    if (!name) return "";
+    return name
+    .split(' ')
+    .map(n => n[0])
+    .join('')
+    .substring(0, 2)
+    .toUpperCase();
+};
+
 export default function ClientCard({ client, onClick }) {
-    const initials = client.name.split(' ').map(n => n[0]).join('').substring(0, 2);
 
     return (
         <div
@@ -9,7 +18,7 @@ export default function ClientCard({ client, onClick }) {
 
             <div className="flex items-center gap-4 mb-5">
                 <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center font-bold text-lg shrink-0">
-                    {initials}
+                    {getInitials(client.name)}
                 </div>
                 <div>
                     <h3 className="text-[15px] font-semibold text-gray-800">{client.name}</h3>
