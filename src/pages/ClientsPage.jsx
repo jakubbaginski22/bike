@@ -5,6 +5,7 @@ import SearchInput from "../components/SearchInput";
 import ClientCard from "../components/ClientCard";
 import SlidePanel from "../components/SlidePanel";
 import Input from "../components/Input";
+import StickyHeader from "../components/StickyHeader";
 
 export const mockClients = [
   {
@@ -78,17 +79,20 @@ export default function ClientsPage() {
   };
 
   return (
-    <div className="p-8">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-semibold text-gray-900">Baza klientów</h1>
-        <div className="flex gap-4">
-          <Button onClick={() => setIsAddFormOpen(true)}>+ Dodaj klienta</Button>
-        </div>  
-      </div>
+    <div className="px-8 pb-8 relative">
 
-      <div className="mb-6">
-        <SearchInput placeholder="Szukaj klienta..." />
-      </div>
+      <StickyHeader>
+        <div className="flex justify-between items-center mb-6">
+          <h1 className="text-2xl font-semibold text-gray-900">Baza klientów</h1>
+          <div className="flex gap-4">
+            <Button onClick={() => setIsAddFormOpen(true)}>+ Dodaj klienta</Button>
+          </div>  
+        </div>
+
+        <div className="w-full">
+          <SearchInput placeholder="Szukaj klienta..." />
+        </div>
+      </StickyHeader>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {mockClients.map(client => (

@@ -3,6 +3,7 @@ import Button from "../components/Button";
 import SearchInput from "../components/SearchInput";
 import StatusBadge from "../components/StatusBadge";
 import SlidePanel from "../components/SlidePanel";
+import StickyHeader from "../components/StickyHeader";
 
 const mockOrders = [
   { id: "#2024-001", client: "Anna Nowak", bike: "Giant TCR Advanced", status: "W trakcie", date: "2024-05-08", price: "250 zł" },
@@ -30,24 +31,26 @@ export default function OrdersPage() {
   const [selectedOrder, setSelectedOrder] = useState(null);
 
   return (
-    <div className="p-8">
+    <div className="px-8 pb-8 relative">
 
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-semibold text-gray-900">Zlecenia serwisowe</h1>
-        <Button>+ Przymij rower</Button>
-      </div>
-
-      <div className="flex gap-4 mb-6">
-        <div className="flex-1"> <SearchInput placeholder="Szukaj po kliencie, numerze zlecenia..."/> </div>
-        <div>
-          <select className="h-[46px] border border-gray-200 rounded-lg px-4 bg-white text-gray-700 focus:outline-none focus:ring-1 focus:ring-[#009ceb] shadow-sm">
-            <option>Wszystkie</option>
-            <option>W trakcie</option>
-            <option>Gotowe</option>
-            <option>Odebrane</option>
-          </select>
+      <StickyHeader>
+        <div className="flex justify-between items-center mb-6">
+          <h1 className="text-2xl font-semibold text-gray-900">Zlecenia serwisowe</h1>
+          <Button>+ Przymij rower</Button>
         </div>
-      </div>
+
+        <div className="flex gap-4">
+          <div className="flex-1"> <SearchInput placeholder="Szukaj po kliencie, numerze zlecenia..."/> </div>
+          <div>
+            <select className="h-[46px] border border-gray-200 rounded-lg px-4 bg-white text-gray-700 focus:outline-none focus:ring-1 focus:ring-[#009ceb] shadow-sm">
+              <option>Wszystkie</option>
+              <option>W trakcie</option>
+              <option>Gotowe</option>
+              <option>Odebrane</option>
+            </select>
+          </div>
+        </div>
+      </StickyHeader>
 
       <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
         <table className="w-full text-left border-collapse">
